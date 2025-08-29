@@ -1,0 +1,85 @@
+!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Keyboard Demo</title>
+<style>
+:root{
+  --bg:#06060a; --key-bg:rgba(255,255,255,0.03); --accent:#00d4ff; --text:#e6f7ff;
+}
+body{
+  margin:0; height:100vh; display:flex; align-items:center; justify-content:center;
+  background:#06060a; font-family:sans-serif; color:var(--text);
+}
+.keyboard{
+  display:grid; grid-template-columns: repeat(10, 60px); gap:8px; padding:20px;
+  background:linear-gradient(180deg,#0f1720,#06060a); border-radius:12px;
+}
+.key{
+  background:var(--key-bg); border-radius:10px; height:56px; display:flex; align-items:center; justify-content:center;
+  font-weight:600; cursor:pointer; color:var(--text); position:relative; user-select:none;
+  box-shadow:0 4px 12px rgba(0,0,0,0.5);
+  transition:0.1s;
+}
+.key:active,.pressed{ transform:translateY(4px); box-shadow:none;}
+.key::after{
+  content:''; position:absolute; inset:4px; border-radius:8px;
+  box-shadow:0 0 20px var(--accent); pointer-events:none;
+}
+.bottom-row{ grid-column:span 10; display:flex; justify-content:center; gap:8px; margin-top:8px;}
+.space{ flex:1; min-width:200px; }
+#typed{ width:100%; min-height:40px; margin-bottom:12px; padding:8px; border-radius:8px; background:rgba(255,255,255,0.02);}
+.color-picker{ display:flex; gap:8px; margin-top:12px; justify-content:center;}
+.dot{ width:20px;height:20px;border-radius:50%;cursor:pointer; border:2px solid rgba(255,255,255,0.2);}
+</style>
+</head>
+<body>
+<div>
+  <div id="typed">Try typing...</div>
+  <div class="keyboard" id="kbd">
+    <!-- Row 1 -->
+    <div class="key">Q</div><div class="key">W</div><div class="key">E</div><div class="key">R</div><div class="key">T</div>
+    <div class="key">Y</div><div class="key">U</div><div class="key">I</div><div class="key">O</div><div class="key">P</div>
+    <!-- Row 2 -->
+    <div class="key">A</div><div class="key">S</div><div class="key">D</div><div class="key">F</div><div class="key">G</div>
+    <div class="key">H</div><div class="key">J</div><div class="key">K</div><div class="key">L</div><div class="key">⏎</div>
+    <!-- Row 3 -->
+    <div class="key">Shift</div><div class="key">Z</div><div class="key">X</div><div class="key">C</div><div class="key">V</div>
+    <div class="key">B</div><div class="key">N</div><div class="key">M</div><div class="key">,</div><div class="key">.</div>
+    <!-- Bottom Row -->
+    <div class="bottom-row">
+      <div class="key" id="space" class="space">Space</div>
+      <div class="key" id="clear">Clear</div>
+    </div>
+  </div>
+  <div class="color-picker">
+    <div class="dot" data-color="#00d4ff" style="background:#00d4ff"></div>
+    <div class="dot" data-color="#3be67e" style="background:#3be67e"></div>
+    <div class="dot" data-color="#ff9b3b" style="background:#ff9b3b"></div>
+    <div class="dot" data-color="#b06afe" style="background:#b06afe"></div>
+  </div>
+</div>
+<script>
+const typed = document.getElementById('typed');
+const keys = document.querySelectorAll('.key');
+keys.forEach(k=>{
+  k.addEventListener('pointerdown',()=>k.classList.add('pressed'));
+  k.addEventListener('pointerup',()=>k.classList.remove('pressed'));
+  k.addEventListener('click',()=>{
+    let t=k.textContent.trim();
+    if(t==='⏎'){typed.innerText+='\n';}
+    else if(t==='Clear'){typed.innerText='';}
+    else if(t==='Space'){typed.innerText+=' ';}
+    else if(t.toLowerCase()==='shift'){ k.classList.add('pressed'); setTimeout(()=>k.classList.remove('pressed'),150);}
+    else typed.innerText+=t;
+  });
+});
+document.querySelectorAll('.dot').forEach(d=>{
+  d.addEventListener('click',()=>{
+    document.documentElement.style.setProperty('--accent',d.dataset.color);
+  });
+});
+</script>
+</body>
+</html>
